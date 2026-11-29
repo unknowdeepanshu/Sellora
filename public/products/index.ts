@@ -1,0 +1,11 @@
+import GoldNecklace from "./Gold Necklace.jpg";
+import sunglasses from "./Classic Sunglassses.jpg";
+import leather from "./Leather HandbagLeather Handbag.jpg";
+import vase from "./Ceramic Vase.jpg";
+import clothes from "./Oversized T-Shirt.jpg";
+const shoes = "/products/Court Sneakers.svg";
+const watch = "/products/Field Watch.svg";
+const serum = "/products/Daily Serum.svg";
+const headphones = "/products/Studio Headphones.svg";
+export { GoldNecklace, sunglasses, leather, vase, clothes };
+export { shoes, watch, serum, headphones };

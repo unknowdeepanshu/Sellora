@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#f2e7e2"/>
+  <circle cx="620" cy="182" r="122" fill="#f8f1eb"/>
+  <ellipse cx="402" cy="670" rx="194" ry="28" fill="#d8c7c0"/>
+  <path d="M333 236h138l24 58v313c0 29-24 53-53 53h-80c-29 0-53-24-53-53V294l24-58Z" fill="#d7a99a" stroke="#765c54" stroke-width="12"/>
+  <path d="M350 180h104v60H350z" fill="#f5eee7" stroke="#765c54" stroke-width="10"/>
+  <path d="M367 111h70v69h-70z" fill="#c9b8a7" stroke="#765c54" stroke-width="10"/>
+  <path d="M400 111V71" stroke="#765c54" stroke-width="10" stroke-linecap="round"/>
+  <rect x="342" y="390" width="120" height="112" rx="8" fill="#f5eee7"/>
+  <text x="402" y="430" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#563f38">DAILY</text>
+  <text x="402" y="462" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#563f38">DEW</text>
+  <text x="402" y="485" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="1" fill="#765c54">FACE SERUM</text>
+</svg>

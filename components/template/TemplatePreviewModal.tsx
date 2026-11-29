@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { StorefrontCanvas, type StorefrontTemplate, type StorefrontViewport } from "./StorefrontCanvas";
 import type { ProductCardStyle } from "@/components/card/StoreProductCard";
 import type { StorefrontTemplateDefinition } from "./types";
@@ -122,6 +123,13 @@ export default function TemplatePreviewModal({
                         {selected ? "This is your currently selected template." : "Preview this customer-facing layout before applying it."}
                     </p>
                     <div className="flex justify-end gap-2">
+                        <Link
+                            href={`/shop/${template}?cardStyle=${encodeURIComponent(cardStyle)}`}
+                            className={buttonVariants({ variant: "clayRing", className: "rounded-full px-4 py-2" })}
+                            aria-label={`Open shop preview for ${templateDefinition.name}`}
+                        >
+                            Open storefront
+                        </Link>
                         <Button type="button" variant="clayRing" onClick={onClose} className="rounded-full">
                             Keep browsing
                         </Button>

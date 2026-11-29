@@ -2,6 +2,8 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 import { ReactNode } from "react";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+
 type DashboardHeaderAction = {
     string?: string;
     class?: string;
@@ -21,8 +23,11 @@ export type DashboardHeaderProps = {
 function DashboardHeader({ Data
 }: { Data: DashboardHeaderProps }) {
     return (<>
-        <header className={cn("flex flex-col sm:flex-row shrink-0 gap-7 p-7  justify-between transition-[width,height] ease-linear", Data.className)}>
-            <div className="flex gap-2 items-center">
+        <header className={cn("flex flex-col sm:flex-row shrink-0 gap-7 p-5 md:p-7  justify-between transition-[width,height] ease-linear", Data.className)}>
+            <div className="flex gap-2 md:items-center flex-col md:flex-row">
+                <div className="flex md:hidden">
+                    <SidebarTrigger />
+                </div>
                 {Data.BackbuttonText ? (<Button variant={Data.BackbuttonText.variant ?? "clay"} onClick={Data.BackbuttonText.action} className={cn("rounded-lg ", Data.BackbuttonText.class)}>
                     {Data.BackbuttonText.icon} {Data.BackbuttonText.string}
                 </Button>) : null}

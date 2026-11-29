@@ -12,17 +12,17 @@ type StorefrontProductGridProps = {
     viewport: StorefrontViewport;
 };
 
-const gridLayouts: Record<StorefrontTemplateDefinition["gridLayout"], string> = {
-    airy: "gap-5 md:grid-cols-3 xl:grid-cols-4",
-    natural: "gap-4 md:grid-cols-3 xl:grid-cols-4",
-    editorial: "gap-6 md:grid-cols-3",
-    soft: "gap-4 md:grid-cols-3 xl:grid-cols-4",
-    luxury: "gap-6 md:grid-cols-3",
-    tight: "gap-2 md:grid-cols-3 xl:grid-cols-4",
-    classic: "gap-4 md:grid-cols-3 xl:grid-cols-4",
-    bento: "gap-3 md:grid-cols-4",
-    fresh: "gap-4 md:grid-cols-3",
-    electric: "gap-3 md:grid-cols-3 xl:grid-cols-4",
+const gridLayouts: Record<StorefrontTemplateDefinition["gridLayout"], { gap: string; columns: string }> = {
+    airy: { gap: "gap-5", columns: "md:grid-cols-3 xl:grid-cols-4" },
+    natural: { gap: "gap-4", columns: "md:grid-cols-3 xl:grid-cols-4" },
+    editorial: { gap: "gap-6", columns: "md:grid-cols-3" },
+    soft: { gap: "gap-4", columns: "md:grid-cols-3 xl:grid-cols-4" },
+    luxury: { gap: "gap-6", columns: "md:grid-cols-3" },
+    tight: { gap: "gap-2", columns: "md:grid-cols-3 xl:grid-cols-4" },
+    classic: { gap: "gap-4", columns: "md:grid-cols-3 xl:grid-cols-4" },
+    bento: { gap: "gap-3", columns: "md:grid-cols-4" },
+    fresh: { gap: "gap-4", columns: "md:grid-cols-3" },
+    electric: { gap: "gap-3", columns: "md:grid-cols-3 xl:grid-cols-4" },
 };
 
 export default function StorefrontProductGrid({
@@ -57,7 +57,14 @@ export default function StorefrontProductGrid({
                     </a>
                 ) : null}
             </div>
-            <div className={cn("grid grid-cols-2", mobile && "grid-cols-1", gridLayouts[template.gridLayout])}>
+            <div
+                className={cn(
+                    "grid",
+                    mobile ? "grid-cols-1" : "grid-cols-2",
+                    gridLayouts[template.gridLayout].gap,
+                    !mobile && gridLayouts[template.gridLayout].columns,
+                )}
+            >
                 {products.map((product, index) => (
                     <div
                         key={product.id}

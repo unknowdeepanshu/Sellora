@@ -1,6 +1,6 @@
 "use client"
 import { AppSidebar } from "@/components/app-sidebar"
-import { Overview, Products, Category, Appearance } from "@/components/dashboard/pages"
+import { Overview, Products, Category, Appearance, StoreSetting, AccountSetting, Billing } from "@/components/dashboard/pages"
 import {
   SidebarInset,
   SidebarProvider,
@@ -8,7 +8,7 @@ import {
 import { useState } from "react"
 
 export default function Page() {
-  const [page, Setpage] = useState("Overview")
+  const [page, Setpage] = useState("Billing")
   function ShowPage() {
     switch (page) {
       case "Overview":
@@ -24,13 +24,16 @@ export default function Page() {
         return <Appearance />
       case "Setting":
 
-        return
+        return <StoreSetting />
       case "Account":
 
         return
+      case "Billing":
+
+        return <Billing />
       case "Account Setting":
 
-        return
+        return <AccountSetting onBack={() => Setpage("Overview")} />
       default:
         break;
     }

@@ -23,8 +23,6 @@ import {
 import { GoldNecklace, sunglasses, vase, clothes, leather } from "@/public/products"
 import { MoreHorizontal } from "lucide-react"
 import Image, { type StaticImageData } from "next/image"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Field } from "@/components/ui/field"
 type Product = {
     id: number
@@ -256,8 +254,11 @@ export function DataTable() {
 export function InputInline() {
     return (
         <Field orientation="horizontal">
-            <Input type="search" placeholder="Search..." className="ring-1 w-1/2" />
-            <Button variant="clay" className="px-5 py-2 rounded-full">Search</Button>
+            <input
+                type="search"
+                placeholder="Search templates..."
+                className="w-full rounded-xl border border-sand bg-white px-4 py-3 text-sm text-charcoal outline-none transition focus:border-muted-clay focus:ring-2 focus:ring-muted-clay/20 sm:max-w-md"
+            />
         </Field>
     );
 }

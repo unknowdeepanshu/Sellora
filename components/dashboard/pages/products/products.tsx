@@ -30,7 +30,7 @@ function Products() {
             </div>
         </div>
     </>
-    ) : (<AddProducts />)
+    ) : (<AddProducts action={() => SetshowProducts("")} />)
 
 }
 

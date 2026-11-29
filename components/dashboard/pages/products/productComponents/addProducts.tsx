@@ -1,13 +1,14 @@
 import DashboardHeader from '@/components/dashboard/header/header';
-import { IconFile } from '@tabler/icons-react';
+import { IconFile, IconArrowNarrowLeft } from '@tabler/icons-react';
 
-const Header = {
-    Title: "Add Products",
-    Description: "Fill in the details of your products",
-    buttonText: { string: "Published", class: "rounded-full", },
-    OutlinebuttonText: { string: "Save draft", class: "rounded-full", icon: <IconFile /> },
-}
-function AddProducts() {
+function AddProducts({ action }: { action: () => void }) {
+    const Header = {
+        Title: "Add Products",
+        Description: "Fill in the details of your products",
+        buttonText: { string: "Published", class: "rounded-full", },
+        OutlinebuttonText: { string: "Save draft", class: "rounded-full", icon: <IconFile /> },
+        BackbuttonText: { class: "rounded-full", icon: < IconArrowNarrowLeft />, action },
+    }
     return (<>
         <div className="flex min-w-0 flex-1 flex-col bg-warm-white p-4">
             <DashboardHeader Data={Header} />

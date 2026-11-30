@@ -382,7 +382,22 @@ function AddProducts({ action, onSaveProduct }: AddProductsProps) {
                         </section>
 
                         <section className="rounded-2xl border border-sand bg-white/70 p-4 shadow-sm sm:p-5">
-                            <SectionHeading icon={<CircleDollarSign size={19} />} title="Pricing" />
+                            <div className="flex w-full justify-between items-center">
+                                <SectionHeading icon={<CircleDollarSign size={19} />} title="Pricing" />
+                                <div className="flex items-center justify-between gap-2 pb-2 sm:justify-start">
+                                    <span className="text-xs font-medium text-charcoal">Show discount</span>
+                                    <button
+                                        type="button"
+                                        role="switch"
+                                        aria-checked={showDiscount}
+                                        onClick={() => setShowDiscount((current) => !current)}
+                                        className={`relative h-5 w-10 rounded-full transition-colors ${showDiscount ? "bg-muted-clay" : "bg-stone-300"}`}
+                                    >
+                                        <span className={`absolute top-0.5 size-4 rounded-full bg-white shadow transition-transform ${showDiscount ? "translate-x-0.5" : "-translate-x-5"}`} />
+                                    </button>
+                                </div>
+
+                            </div>
                             <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                                 <label className="block text-sm font-medium text-charcoal">
                                     Selling Price <span className="text-red-600">*</span>
@@ -415,18 +430,7 @@ function AddProducts({ action, onSaveProduct }: AddProductsProps) {
                                         />
                                     </span>
                                 </label>
-                                <div className="flex items-center justify-between gap-2 pb-2 sm:justify-start">
-                                    <span className="text-xs font-medium text-charcoal">Show discount</span>
-                                    <button
-                                        type="button"
-                                        role="switch"
-                                        aria-checked={showDiscount}
-                                        onClick={() => setShowDiscount((current) => !current)}
-                                        className={`relative h-5 w-10 rounded-full transition-colors ${showDiscount ? "bg-muted-clay" : "bg-stone-300"}`}
-                                    >
-                                        <span className={`absolute top-0.5 size-4 rounded-full bg-white shadow transition-transform ${showDiscount ? "translate-x-5" : "translate-x-0.5"}`} />
-                                    </button>
-                                </div>
+
                             </div>
                             {showDiscount && discount > 0 ? (
                                 <p className="mt-3 text-xs text-muted-clay">

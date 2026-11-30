@@ -1,5 +1,34 @@
 import { cn } from "cn";
-import { HeroPhoto, type StorefrontHeroProps } from "./HeroParts";
+import Image from "next/image";
+import { sampleProducts } from "@/components/card/StoreProductCard";
+import type { ElectricTemplateDefinition } from "../templates/ElectricTemplate";
+
+type StorefrontHeroProps = {
+    template: ElectricTemplateDefinition;
+    compact: boolean;
+};
+
+type HeroPhotoProps = {
+    template: ElectricTemplateDefinition;
+    productIndex?: number;
+    className: string;
+};
+
+function HeroPhoto({ template, productIndex = template.heroProductIndex, className }: HeroPhotoProps) {
+    const product = sampleProducts[productIndex] ?? sampleProducts[0];
+
+    return (
+        <div className={cn("relative min-h-0 overflow-hidden", className)} style={{ backgroundColor: template.palette.secondary }}>
+            <Image
+                src={product.image}
+                alt={`${product.name} from ${template.storeName}`}
+                fill
+                sizes="(max-width: 640px) 100vw, 60vw"
+                className="object-cover"
+            />
+        </div>
+    );
+}
 
 export default function ElectricBrutalistHero({ template, compact }: StorefrontHeroProps) {
     return (

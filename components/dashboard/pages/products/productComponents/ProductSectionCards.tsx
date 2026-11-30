@@ -5,27 +5,28 @@ import {
     CardTitle,
 } from "@/components/ui/card"
 import { cn } from "cn";
+import type { Product } from "./productsTable";
 
-function ProductsCardSection() {
+function ProductsCardSection({ additionalProducts = [] }: { additionalProducts?: Product[] }) {
     const CardData =
         [{
             Text: "All products",
-            Number: 25,
+            Number: 25 + additionalProducts.length,
             icon: (<IconBox />),
             class: "bg-clay-ring/70 text-charcoal"
         }, {
             Text: "Published",
-            Number: 20,
+            Number: 20 + additionalProducts.filter((product) => product.status === "Published").length,
             icon: (<IconBox />),
             class: "bg-green-400/15 text-green-400"
         }, {
             Text: "Drafts",
-            Number: 4,
+            Number: 4 + additionalProducts.filter((product) => product.status === "Draft").length,
             icon: (<IconFile />),
             class: "bg-clay-ring/70 text-charcoal"
         }, {
             Text: "Unavailability",
-            Number: 1,
+            Number: 1 + additionalProducts.filter((product) => product.availability === "Out of stock").length,
             icon: (<IconBan />),
             class: "bg-red-700/20 text-red-700"
         },]

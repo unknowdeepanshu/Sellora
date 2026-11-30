@@ -5,7 +5,7 @@ import { StorefrontCanvas } from "@/components/template/StorefrontCanvas";
 import {
     isStorefrontTemplate,
     storefrontTemplateIds,
-} from "@/components/template/subTemplate";
+} from "@/components/template/subTemplate/templates/registry";
 
 type ShopTemplatePageProps = {
     params: Promise<{ templateSlug: string }>;

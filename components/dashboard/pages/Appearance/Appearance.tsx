@@ -7,7 +7,10 @@ import ProductCardStyles from "@/components/card/ProductCardStyles";
 import { isProductCardStyle } from "@/components/card/subCard";
 import type { ProductCardStyle } from "@/components/card/StoreProductCard";
 import TemplateShowcase from "@/components/template/TemplateShowcase";
-import { isStorefrontTemplate, type StorefrontTemplate } from "@/components/template/subTemplate";
+import {
+    isStorefrontTemplate,
+    type StorefrontTemplate,
+} from "@/components/template/subTemplate/templates/registry";
 
 const appearanceStorageKey = "sellora:store-appearance";
 

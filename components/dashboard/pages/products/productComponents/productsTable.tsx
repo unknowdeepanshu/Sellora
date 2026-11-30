@@ -24,12 +24,15 @@ import { GoldNecklace, sunglasses, vase, clothes, leather } from "@/public/produ
 import { MoreHorizontal } from "lucide-react"
 import Image, { type StaticImageData } from "next/image"
 import { Field } from "@/components/ui/field"
-type Product = {
+export type Product = {
     id: number
-    image: string | StaticImageData
+    image?: string | StaticImageData
     name: string
     category: string
     price: number
+    description?: string
+    originalPrice?: number
+    variants?: { name: string; options: string[] }[]
     availability: "In stock" | "Low stock" | "Out of stock"
     status: "Published" | "Draft" | "UnPublished"
     updated: string
@@ -100,76 +103,80 @@ const statusStyles: Record<Product["status"], string> = {
     UnPublished: "bg-red-50 text-red-700",
 }
 
-export function DataTable() {
+export function DataTable({ additionalProducts = [] }: { additionalProducts?: Product[] }) {
+    const allProducts = [...products, ...additionalProducts]
+
     return (<>
         <div className="flex gap-2 mb-4">
-            <InputInline />
-            <div className="flex gap-2">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between w-full">
 
-                <Select >
-                    <SelectTrigger
-                        className="flex w-40 bg-white  **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden rounded-full"
-                        size="sm"
-                        aria-label="Select a value"
+                <InputInline />
+                <div className="flex gap-2 flex-col sm:flex-row">
+                    <Select >
+                        <SelectTrigger
+                            className="flex w-40 bg-white  **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden rounded-full"
+                            size="sm"
+                            aria-label="Select a value"
+                        >
+                            <SelectValue placeholder="All catgories" className="text-black" />
+                        </SelectTrigger>
+                        <SelectContent >
+                            <SelectItem value="All catgories" className="rounded-full">
+                                All catgories
+                            </SelectItem>
+                            <SelectItem value="Accessories" className="rounded-full">
+                                Accessories
+                            </SelectItem>
+                            <SelectItem value="Accessories" className="rounded-full">
+                                Accessories
+                            </SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <Select
                     >
-                        <SelectValue placeholder="All catgories" className="text-black" />
-                    </SelectTrigger>
-                    <SelectContent >
-                        <SelectItem value="All catgories" className="rounded-full">
-                            All catgories
-                        </SelectItem>
-                        <SelectItem value="Accessories" className="rounded-full">
-                            Accessories
-                        </SelectItem>
-                        <SelectItem value="Accessories" className="rounded-full">
-                            Accessories
-                        </SelectItem>
-                    </SelectContent>
-                </Select>
-                <Select
-                >
-                    <SelectTrigger
-                        className="flex bg-white  w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
-                        size="sm"
-                        aria-label="Select a value"
-                    >
-                        <SelectValue placeholder="All Availability" className="text-black" />
-                    </SelectTrigger>
-                    <SelectContent >
-                        <SelectItem value="All Availability" className="rounded-full">
-                            All Availability
-                        </SelectItem>
-                        <SelectItem value="In Stock" className="rounded-full">
-                            In Stock
-                        </SelectItem>
-                        <SelectItem value="Accessories" className="rounded-full">
-                            In Stock
-                        </SelectItem>
-                    </SelectContent>
-                </Select>
-                <Select>
-                    <SelectTrigger
-                        className="flex bg-white  w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden rounded-full"
-                        size="sm"
-                        aria-label="Select a value"
-                    >
-                        <SelectValue placeholder="All Status" className="text-black" />
-                    </SelectTrigger>
-                    <SelectContent >
-                        <SelectItem value="All Status" className="rounded-full">
-                            All Status
-                        </SelectItem>
-                        <SelectItem value="Published" className="rounded-full">
-                            Published
-                        </SelectItem>
-                        <SelectItem value="Draft" className="rounded-full">
-                            Draft
-                        </SelectItem>
-                        <SelectItem value="UnPublished" className="rounded-full">
-                            UnPublished
-                        </SelectItem>
-                    </SelectContent>
-                </Select>
+                        <SelectTrigger
+                            className="flex bg-white  w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
+                            size="sm"
+                            aria-label="Select a value"
+                        >
+                            <SelectValue placeholder="All Availability" className="text-black" />
+                        </SelectTrigger>
+                        <SelectContent >
+                            <SelectItem value="All Availability" className="rounded-full">
+                                All Availability
+                            </SelectItem>
+                            <SelectItem value="In Stock" className="rounded-full">
+                                In Stock
+                            </SelectItem>
+                            <SelectItem value="Accessories" className="rounded-full">
+                                In Stock
+                            </SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <Select>
+                        <SelectTrigger
+                            className="flex bg-white  w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden rounded-full"
+                            size="sm"
+                            aria-label="Select a value"
+                        >
+                            <SelectValue placeholder="All Status" className="text-black" />
+                        </SelectTrigger>
+                        <SelectContent >
+                            <SelectItem value="All Status" className="rounded-full">
+                                All Status
+                            </SelectItem>
+                            <SelectItem value="Published" className="rounded-full">
+                                Published
+                            </SelectItem>
+                            <SelectItem value="Draft" className="rounded-full">
+                                Draft
+                            </SelectItem>
+                            <SelectItem value="UnPublished" className="rounded-full">
+                                UnPublished
+                            </SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
             </div>
         </div>
         <div className="overflow-hidden rounded-md ring-1 ring-clay-ring flex flex-col border gap-3 ">
@@ -188,14 +195,22 @@ export function DataTable() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {products.map((product) => (
+                    {allProducts.map((product) => (
                         <TableRow key={product.id}>
                             <TableCell>
-                                <Image
-                                    src={product.image}
-                                    alt={product.name}
-                                    className="inline-block size-20 rounded-md object-cover"
-                                />
+                                {product.image ? (
+                                    <Image
+                                        src={product.image}
+                                        alt={product.name}
+                                        width={80}
+                                        height={80}
+                                        className="inline-block size-20 rounded-md object-cover"
+                                    />
+                                ) : (
+                                    <div className="inline-flex size-20 items-center justify-center rounded-md bg-warm-white text-xs text-muted-clay">
+                                        No image
+                                    </div>
+                                )}
                                 <div className="ml-3 inline-block font-medium">{product.name}</div>
                             </TableCell>
                             <TableCell>

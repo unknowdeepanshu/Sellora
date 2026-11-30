@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { cn } from "cn";
 import AvailabilityBadge from "../AvailabilityBadge";
 import type { ProductCardPalette, StoreProduct } from "../types";
@@ -29,7 +30,7 @@ type ProductImageProps = {
 };
 
 export function ProductImage({ product, palette, className, badge = true }: ProductImageProps) {
-    return (
+    const image = (
         <div className={cn("relative min-w-0 overflow-hidden", className)} style={{ backgroundColor: palette.secondary }}>
             <Image
                 src={product.image}
@@ -45,6 +46,12 @@ export function ProductImage({ product, palette, className, badge = true }: Prod
             ) : null}
         </div>
     );
+
+    return product.detailsHref ? (
+        <Link href={product.detailsHref} aria-label={`View ${product.name} details`} className="block">
+            {image}
+        </Link>
+    ) : image;
 }
 
 type ProductInfoProps = {
@@ -71,6 +78,18 @@ export function ProductInfo({
     const textColor = inverted ? "#ffffff" : palette.text;
     const mutedColor = inverted ? "rgba(255,255,255,.72)" : palette.mutedText;
     const discount = product.discountPercentage;
+    const actionClassName = cn(
+        "mt-1 w-full px-3 py-2 text-xs font-medium transition-opacity hover:opacity-85",
+        action === "filled" && "border",
+        action === "outline" && "border bg-transparent",
+        action === "text" && "w-fit border-0 px-0 underline underline-offset-4",
+    );
+    const actionStyle = {
+        backgroundColor: action === "filled" ? (inverted ? "#ffffff" : palette.buttonBackground) : "transparent",
+        borderColor: inverted ? "rgba(255,255,255,.55)" : palette.border,
+        color: action === "text" ? textColor : inverted && action === "filled" ? "#171717" : action === "outline" ? textColor : palette.buttonText,
+        borderRadius: action === "filled" ? "999px" : "2px",
+    };
 
     return (
         <div className={cn("flex min-w-0 flex-col gap-2", compact ? "gap-1" : "gap-2.5", className)}>
@@ -93,7 +112,7 @@ export function ProductInfo({
                 )}
                 style={{ color: textColor }}
             >
-                {product.name}
+                {product.detailsHref ? <Link href={product.detailsHref}>{product.name}</Link> : product.name}
             </h3>
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className={cn("font-semibold", compact ? "text-[10px]" : "text-sm")} style={{ color: textColor }}>
@@ -117,23 +136,15 @@ export function ProductInfo({
                 ) : null}
             </div>
             {!compact ? (
-                <button
-                    type="button"
-                    className={cn(
-                        "mt-1 w-full px-3 py-2 text-xs font-medium transition-opacity hover:opacity-85",
-                        action === "filled" && "border",
-                        action === "outline" && "border bg-transparent",
-                        action === "text" && "w-fit border-0 px-0 underline underline-offset-4",
-                    )}
-                    style={{
-                        backgroundColor: action === "filled" ? (inverted ? "#ffffff" : palette.buttonBackground) : "transparent",
-                        borderColor: inverted ? "rgba(255,255,255,.55)" : palette.border,
-                        color: action === "text" ? textColor : inverted && action === "filled" ? "#171717" : action === "outline" ? textColor : palette.buttonText,
-                        borderRadius: action === "filled" ? "999px" : "2px",
-                    }}
-                >
-                    View details
-                </button>
+                product.detailsHref ? (
+                    <Link href={product.detailsHref} className={actionClassName} style={actionStyle}>
+                        View details
+                    </Link>
+                ) : (
+                    <button type="button" className={actionClassName} style={actionStyle}>
+                        View details
+                    </button>
+                )
             ) : null}
         </div>
     );

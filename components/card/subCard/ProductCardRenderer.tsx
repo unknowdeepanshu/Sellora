@@ -8,6 +8,7 @@ type StoreProductCardProps = {
     style: ProductCardStyle;
     palette?: ProductCardPalette;
     compact?: boolean;
+    href?: string;
 };
 
 export default function ProductCardRenderer({
@@ -15,8 +16,10 @@ export default function ProductCardRenderer({
     style,
     palette = defaultProductCardPalette,
     compact = false,
+    href,
 }: StoreProductCardProps) {
     const Layout = productCardLayoutComponents[productCardStyles[style].layout];
+    const cardProduct = href ? { ...product, detailsHref: href } : product;
 
-    return <Layout product={product} palette={palette} compact={compact} />;
+    return <Layout product={cardProduct} palette={palette} compact={compact} />;
 }

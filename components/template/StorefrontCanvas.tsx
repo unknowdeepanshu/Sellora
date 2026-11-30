@@ -1,10 +1,13 @@
 import { cn } from "cn";
 import type { ProductCardStyle } from "@/components/card/StoreProductCard";
-import { storefrontTemplates, type StorefrontTemplate } from "./subTemplate";
-import StorefrontRenderer from "./subTemplate/StorefrontRenderer";
+import {
+    storefrontTemplateComponents,
+    storefrontTemplates,
+    type StorefrontTemplate,
+} from "./subTemplate/templates/registry";
 import type { StorefrontViewport } from "./types";
 
-export type { StorefrontTemplate } from "./subTemplate";
+export type { StorefrontTemplate } from "./subTemplate/templates/registry";
 export type { StorefrontViewport } from "./types";
 
 type StorefrontCanvasProps = {
@@ -15,6 +18,7 @@ type StorefrontCanvasProps = {
 
 export function StorefrontCanvas({ template, cardStyle, viewport }: StorefrontCanvasProps) {
     const definition = storefrontTemplates[template];
+    const Template = storefrontTemplateComponents[template];
 
     return (
         <div
@@ -25,7 +29,7 @@ export function StorefrontCanvas({ template, cardStyle, viewport }: StorefrontCa
                 fontFamily: definition.bodyFont,
             }}
         >
-            <StorefrontRenderer template={definition} cardStyle={cardStyle} viewport={viewport} />
+            <Template cardStyle={cardStyle} viewport={viewport} />
         </div>
     );
 }

@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { StorefrontCanvas, type StorefrontTemplate, type StorefrontViewport } from "./StorefrontCanvas";
 import type { ProductCardStyle } from "@/components/card/StoreProductCard";
-import type { StorefrontTemplateDefinition } from "./types";
-
+import type { StorefrontTemplateDefinition } from "./subTemplate/templates/registry";
+import { IconDeviceDesktop, IconDeviceMobile } from '@tabler/icons-react';
 type TemplatePreviewModalProps = {
     template: StorefrontTemplate;
     templateDefinition: StorefrontTemplateDefinition;
@@ -79,24 +79,7 @@ export default function TemplatePreviewModal({
                         <Button type="button" variant="clayRing" onClick={() => onNavigate(1)} className="rounded-full px-3 py-2">
                             Next
                         </Button>
-                        <Button
-                            type="button"
-                            variant={viewport === "desktop" ? "clay" : "clayRing"}
-                            aria-pressed={viewport === "desktop"}
-                            onClick={() => setViewport("desktop")}
-                            className="rounded-full px-3 py-2"
-                        >
-                            Desktop
-                        </Button>
-                        <Button
-                            type="button"
-                            variant={viewport === "mobile" ? "clay" : "clayRing"}
-                            aria-pressed={viewport === "mobile"}
-                            onClick={() => setViewport("mobile")}
-                            className="rounded-full px-3 py-2"
-                        >
-                            Mobile
-                        </Button>
+
                         <Button type="button" variant="ghost" onClick={onClose} aria-label="Close preview">
                             Close
                         </Button>
@@ -113,7 +96,26 @@ export default function TemplatePreviewModal({
                 </div>
 
                 <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-5">
-                    <div className={viewport === "mobile" ? "mx-auto w-full max-w-[390px] overflow-hidden rounded-[2rem] border-8 border-charcoal bg-warm-white" : "mx-auto w-full overflow-hidden rounded-xl border border-sand"}>
+                    <div className="w-full justify-end flex ">
+                        <Button
+                            type="button"
+                            variant={viewport === "desktop" ? "clay" : "clayRing"}
+                            aria-pressed={viewport === "desktop"}
+                            onClick={() => setViewport("desktop")}
+                            className="rounded-full ring-0 p-4 mb-4"
+                        >
+                            <IconDeviceDesktop />
+                        </Button>
+                        <Button
+                            type="button"
+                            variant={viewport === "mobile" ? "clay" : "clayRing"}
+                            aria-pressed={viewport === "mobile"}
+                            onClick={() => setViewport("mobile")}
+                            className="rounded-full ring-0 p-4 mb-4"
+                        >
+                            <IconDeviceMobile />
+                        </Button></div>
+                    <div className={viewport === "mobile" ? "mx-auto w-full max-w-97.5 overflow-hidden rounded-[2rem] border-8 border-charcoal bg-warm-white" : "mx-auto w-full ring-4 overflow-hidden rounded-xl border border-sand"}>
                         <StorefrontCanvas template={template} cardStyle={cardStyle} viewport={viewport} />
                     </div>
                 </div>

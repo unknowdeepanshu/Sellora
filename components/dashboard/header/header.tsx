@@ -25,12 +25,12 @@ function DashboardHeader({ Data
     return (<>
         <header className={cn("flex flex-col sm:flex-row shrink-0 gap-7 p-5 md:p-7  justify-between transition-[width,height] ease-linear", Data.className)}>
             <div className="flex gap-2 md:items-center flex-col md:flex-row">
-                <div className="flex md:hidden">
-                    <SidebarTrigger />
+                <div className="flex items-center">
+                    <SidebarTrigger className="md:hidden" />
+                    {Data.BackbuttonText ? (<Button variant={Data.BackbuttonText.variant ?? "clay"} onClick={Data.BackbuttonText.action} className={cn("rounded-lg px-3 ", Data.BackbuttonText.class)}>
+                        {Data.BackbuttonText.icon} {Data.BackbuttonText.string}
+                    </Button>) : null}
                 </div>
-                {Data.BackbuttonText ? (<Button variant={Data.BackbuttonText.variant ?? "clay"} onClick={Data.BackbuttonText.action} className={cn("rounded-lg ", Data.BackbuttonText.class)}>
-                    {Data.BackbuttonText.icon} {Data.BackbuttonText.string}
-                </Button>) : null}
                 <div className="flex flex-col">
                     <h1 className="text-4xl font-bold"> {Data.Title}</h1>
                     <p>{Data.Description} </p>

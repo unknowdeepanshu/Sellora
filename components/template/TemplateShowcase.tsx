@@ -9,7 +9,7 @@ import {
     storefrontTemplates,
     type StorefrontCategory,
     type StorefrontTemplate,
-} from "./subTemplate";
+} from "./subTemplate/templates/registry";
 import type { ProductCardStyle } from "@/components/card/StoreProductCard";
 import TemplatePreviewModal from "./TemplatePreviewModal";
 

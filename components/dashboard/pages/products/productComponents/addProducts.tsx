@@ -24,8 +24,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import type { Product } from "./productsTable";
+import DashboardHeader, { type DashboardHeaderProps } from "@/components/dashboard/header/header";
 
 type AddProductsProps = {
     action: () => void;
@@ -268,50 +268,36 @@ function AddProducts({ action, onSaveProduct }: AddProductsProps) {
     const discount = Number(originalPrice) > Number(sellingPrice) && Number(originalPrice) > 0
         ? Math.round((1 - Number(sellingPrice) / Number(originalPrice)) * 100)
         : 0;
+    const Header: DashboardHeaderProps = {
+        Title: "Add Product",
+        Description: "Fill in the details to list your product",
+        BackbuttonText: {
+            action,
+            "aria-label": "Back to products",
+            icon: <ArrowLeft size={19} />,
+            class: "bg-[#f7e6d8] text-muted-clay hover:bg-[#f0dac8]",
+        },
+        OutlinebuttonText: {
+            string: "Save Draft",
+            icon: <FileText size={16} />,
+            action: () => void saveProduct("Draft"),
+            disabled: isSaving,
+            variant: "clayRing",
+            class: "rounded-full",
+        },
+        buttonText: {
+            string: "Add Product",
+            icon: <Plus size={17} />,
+            action: () => formRef.current?.requestSubmit(),
+            disabled: isSaving,
+            variant: "clay",
+            class: "rounded-full",
+        },
+    };
 
     return (
         <div className="flex min-w-0 flex-1 flex-col bg-warm-white p-3 font-sans text-charcoal sm:p-4" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
-            <header className="mb-4 flex flex-wrap items-center justify-between gap-4 px-4 py-3 lg:flex-nowrap lg:px-7">
-                <div className="flex min-w-0 items-center gap-3">
-                    <SidebarTrigger className="md:hidden" />
-                    <button
-                        type="button"
-                        onClick={action}
-                        aria-label="Back to products"
-                        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f7e6d8] text-muted-clay transition hover:bg-[#f0dac8]"
-                    >
-                        <ArrowLeft size={19} />
-                    </button>
-                    <div className="min-w-0">
-                        <h1 className="text-xl font-bold leading-tight text-charcoal">Add Product</h1>
-                        <p className="mt-1 text-xs text-stone-600 sm:text-sm">Fill in the details to list your product</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => void saveProduct("Draft")}
-                        disabled={isSaving}
-                        className="h-9 shrink-0 rounded-full border-sand bg-white/70 px-3 text-xs text-charcoal hover:bg-[#fbf0e5] sm:px-4 sm:text-sm"
-                    >
-                        <FileText size={16} />
-                        Save Draft
-                    </Button>
-                    <Button
-                        type="button"
-                        variant="clay"
-                        size="sm"
-                        onClick={() => formRef.current?.requestSubmit()}
-                        disabled={isSaving}
-                        className="h-9 shrink-0 rounded-full px-3 text-xs sm:px-4 sm:text-sm"
-                    >
-                        <Plus size={17} />
-                        Add Product
-                    </Button>
-                </div>
-            </header>
+            <DashboardHeader Data={Header} />
             <form
                 ref={formRef}
                 onSubmit={handleSubmit}

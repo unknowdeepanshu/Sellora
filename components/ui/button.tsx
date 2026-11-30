@@ -18,9 +18,9 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         clay:
-          "bg-clay hover:bg-clay-hover active:bg-clay-active focus-visible:outline-2 focus-visible:outline-clay-ring focus-visible:outline-offset-2 text-white transition-colors h-auto cursor-pointer duration-200 rounded-xl px-5 py-3"
-        , clayRing:
-          "ring-clay-ring ring-3 hover:bg-clay-ring hover:text-white active:ring-clay-ring focus-visible:outline-2 focus-visible:outline-clay-ring focus-visible:outline-offset-2 text-black h-auto cursor-pointer transition-colors duration-200 rounded-xl px-5 py-3"
+          "bg-clay hover:bg-clay-hover active:bg-clay-active focus-visible:outline-2 focus-visible:outline-clay-ring focus-visible:outline-offset-2 h-9 shrink-0 rounded-full px-3 text-xs  sm:text-sm text-white transition-colors h-9 cursor-pointer duration-200 rounded-xl px-5 py-3",
+        clayRing:
+          "h-9 shrink-0 rounded-full border-sand bg-white/70 px-3 text-xs text-charcoal hover:bg-[#fbf0e5] sm:px-4 sm:text-sm"
       },
       size: {
         default:

@@ -9,6 +9,8 @@ type DashboardHeaderAction = {
     class?: string;
     icon?: ReactNode;
     action?: () => void;
+    disabled?: boolean;
+    "aria-label"?: string;
     variant?: "clay" | "clayRing";
     "aria-pressed"?: boolean;
 };
@@ -27,7 +29,9 @@ function DashboardHeader({ Data
             <div className="flex gap-2 md:items-center flex-col md:flex-row">
                 <div className="flex items-center">
                     <SidebarTrigger className="md:hidden" />
-                    {Data.BackbuttonText ? (<Button variant={Data.BackbuttonText.variant ?? "clay"} onClick={Data.BackbuttonText.action} className={cn("rounded-lg px-3 ", Data.BackbuttonText.class)}>
+                    {Data.BackbuttonText ? (<Button variant={Data.BackbuttonText.variant ?? "clay"} aria-label={Data.BackbuttonText["aria-label"]} onClick={Data.BackbuttonText.action}
+                        disabled={Data.BackbuttonText.disabled}
+                        className={cn("rounded-full px-3 flex size-11 shrink-0 items-center justify-center  bg-[#f7e6d8] text-muted-clay transition hover:bg-[#f0dac8]", Data.BackbuttonText.class)}>
                         {Data.BackbuttonText.icon} {Data.BackbuttonText.string}
                     </Button>) : null}
                 </div>
@@ -37,10 +41,10 @@ function DashboardHeader({ Data
                 </div>
             </div>
             <div className="flex items-center gap-2 ">
-                {Data.OutlinebuttonText ? (<Button variant={Data.OutlinebuttonText.variant ?? "clayRing"} aria-pressed={Data.OutlinebuttonText["aria-pressed"]} onClick={Data.OutlinebuttonText.action} className={cn("rounded-lg", Data.OutlinebuttonText.class)}>
+                {Data.OutlinebuttonText ? (<Button variant={Data.OutlinebuttonText.variant ?? "clayRing"} aria-pressed={Data.OutlinebuttonText["aria-pressed"]} onClick={Data.OutlinebuttonText.action} disabled={Data.OutlinebuttonText.disabled} className={cn("rounded-lg", Data.OutlinebuttonText.class)}>
                     {Data.OutlinebuttonText.icon} {Data.OutlinebuttonText.string}
                 </Button>) : null}
-                {Data.buttonText ? (<Button variant={Data.buttonText.variant ?? "clay"} aria-pressed={Data.buttonText["aria-pressed"]} onClick={Data.buttonText.action} className={cn("rounded-lg ", Data.buttonText.class)}>
+                {Data.buttonText ? (<Button variant={Data.buttonText.variant ?? "clay"} aria-pressed={Data.buttonText["aria-pressed"]} onClick={Data.buttonText.action} disabled={Data.buttonText.disabled} className={cn("rounded-lg ", Data.buttonText.class)}>
                     {Data.buttonText.icon} {Data.buttonText.string}
                 </Button>) : null}
             </div>

@@ -82,7 +82,7 @@ export default function ElectricTemplate({ cardStyle, viewport }: ElectricTempla
                 {hasShopLink ? (
                     <a
                         href="#collection"
-                        className={cn("text-[9px] font-semibold uppercase tracking-[0.1em]", "self-center sm:justify-self-end")}
+                        className={cn("text-[9px] font-semibold uppercase tracking-widest", "self-center sm:justify-self-end")}
                         style={{ color: palette.primary }}
                     >
                         Shop
@@ -110,7 +110,7 @@ export default function ElectricTemplate({ cardStyle, viewport }: ElectricTempla
                         </a>
                     ) : null}
                 </div>
-                <div className={cn("grid", mobile ? "grid-cols-1" : "grid-cols-2", "gap-3", !mobile && "md:grid-cols-3 xl:grid-cols-4")}>
+                <div className={cn("grid", mobile ? "grid-cols-1" : "grid-cols-1", "gap-3", !mobile && "md:grid-cols-3 xl:grid-cols-4")}>
                     {products.map((product) => (
                         <div
                             key={product.id}

@@ -82,7 +82,7 @@ export default function EmeraldTemplate({ cardStyle, viewport }: EmeraldTemplate
                 {hasShopLink ? (
                     <a
                         href="#collection"
-                        className={cn("text-[9px] font-semibold uppercase tracking-[0.1em]", "self-end sm:justify-self-end")}
+                        className={cn("text-[9px] font-semibold uppercase tracking-widest", "self-end sm:justify-self-end")}
                         style={{ color: palette.primary }}
                     >
                         Shop
@@ -110,7 +110,7 @@ export default function EmeraldTemplate({ cardStyle, viewport }: EmeraldTemplate
                         </a>
                     ) : null}
                 </div>
-                <div className={cn("grid", mobile ? "grid-cols-1" : "grid-cols-2", "gap-4", !mobile && "md:grid-cols-3 xl:grid-cols-4")}>
+                <div className={cn("grid", mobile ? "grid-cols-1" : "grid-cols-1", "gap-4", !mobile && "md:grid-cols-3 xl:grid-cols-4")}>
                     {products.map((product) => (
                         <div
                             key={product.id}

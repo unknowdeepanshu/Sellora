@@ -73,11 +73,11 @@ function HeroPhoto({ template, productIndex = template.heroProductIndex, classNa
 
 export default function PopMosaicHero({ template, compact }: StorefrontHeroProps) {
     return (
-        <section className={cn("grid grid-cols-2 gap-2", compact ? "min-h-32" : "min-h-72 gap-3")}>
-            <div className={cn("flex flex-col justify-center", compact ? "p-3" : "p-5 sm:p-8")} style={{ backgroundColor: template.palette.secondary }}>
+        <section className={cn("flex flex-col md:flex-row gap-2 w-full", compact ? "min-h-32" : "min-h-72 flex-col gap-3")}>
+            <div className={cn("flex flex-col w-full md:w-1/2 justify-center", compact ? "p-3" : "p-5 w-full sm:p-8")} style={{ backgroundColor: template.palette.secondary }}>
                 <HeroCopy template={template} compact={compact} />
             </div>
-            <div className="grid grid-rows-2 gap-2">
+            <div className="grid grid-rows-2 gap-2 h-96 w-full md:w-1/2">
                 <HeroPhoto template={template} productIndex={3} className="h-full min-h-0" />
                 <HeroPhoto template={template} productIndex={5} className="h-full min-h-0" />
             </div>
